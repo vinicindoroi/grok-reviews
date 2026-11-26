@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congratulations</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://click-charm-73.lovable.app/funnel.js?w=976e24b0-6a4d-4dd1-90af-7b0e1f18cfdd&f=bcb20cb6-2894-4e71-bd95-8e2167879456" data-auto="true" data-step="upsell2" defer></script>
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1512922237376982');
+    fbq('track','PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1512922237376982&ev=PageView&noscript=1"/></noscript>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #111111;
+      text-align: center;
+    }
+    .card { width: 100%; max-width: 680px; }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.05;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    p {
+      margin: 0 auto 30px;
+      max-width: 560px;
+      font-size: clamp(20px, 3vw, 28px);
+      line-height: 1.3;
+      font-weight: 700;
+    }
+    .btn-wrap {
+      width: 100%;
+      max-width: 420px;
+      margin: 30px auto 20px;
+      padding: 0 20px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .btn-accept {
+      display: block;
+      width: 100%;
+      min-height: 58px;
+      background: #2563eb;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 22px;
+      font-size: 22px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(0,0,0,.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-sizing: border-box;
+    }
+    .btn-accept:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.20); }
+    .btn-accept:active { transform: translateY(0); }
+    .btn-accept:disabled { background: #93a8d4; cursor: not-allowed; transform: none; }
+    .btn-decline {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #666666;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-decline:hover { color: #333; }
+    .price { font-size: 14px; color: #6b7280; margin-top: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin .6s linear infinite; vertical-align: middle; margin-right: 8px; }
+    .retry-banner {
+      display: none;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 auto 10px;
+      max-width: 420px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #92400e;
+    }
+    .retry-banner.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <h1>Congratulations!</h1>
+    <p>You have been selected to receive 10X. Click the button below to continue.</p>
+
+    <div id="retryBanner" class="retry-banner">
+      &#9888;&#65039; Something went wrong. Please try again!
+    </div>
+
+    <div class="btn-wrap">
+      <button id="btnAccept" class="btn-accept" onclick="acceptOffer()">Accept Offer</button>
+      <button id="btnDecline" class="btn-decline" onclick="declineOffer()">Decline Offer</button>
+    </div>
+  </main>
+
+  <script>
+    var P = new URLSearchParams(window.location.search);
+    var WORKER = 'https://pay.secure.official-partner.online';
+    var THANKS_PATH = '/access/';
+    var currentCents = 0;
+    var retryMode = false;
+
+    (function() {
+      var isDownsell = P.get('ds') === '1';
+      currentCents = isDownsell ? 100 : 2000;
+    })();
+
+    function buildUrl(path) {
+      var base = window.location.origin + path;
+      var u = new URL(base);
+      P.forEach(function(v, k) { u.searchParams.set(k, v); });
+      return u.toString();
+    }
+
+    function acceptOffer() {
+      var btn = document.getElementById('btnAccept');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Processing...';
+
+      var cid = P.get('cid') || '';
+      var pm = P.get('pm') || '';
+      var acc = P.get('acc') || 'a';
+      var email = P.get('email') || '';
+      var name = P.get('name') || '';
+      var currency = P.get('currency') || 'usd';
+
+      var extra = {};
+      P.forEach(function(v, k) { extra[k] = v; });
+
+      fetch(WORKER + '/api/stripe-charge-upsell' + window.location.search, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_id: cid,
+          payment_method_id: pm,
+          upsell_number: 2,
+          price_cents: currentCents,
+          acc: acc,
+          email: email,
+          name: name,
+          currency: currency,
+          extra_params: extra
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && data.ok && (data.status === 'succeeded' || data.amount > 0)) {
+          try { fbq('track', 'Purchase', { value: data.amount ? data.amount/100 : currentCents/100, currency: 'USD' }, {eventID: data.payment_intent_id || ''}); } catch(e) {}
+          if (window.trkFunnel) trkFunnel.step('upsell2_accepted');
+          btn.innerHTML = '&#10003; Done';
+          setTimeout(function() { window.location.href = buildUrl(THANKS_PATH); }, 800);
+          return;
+        }
+
+        if (data && data.decline_code === 'insufficient_funds' && data.retry_price && !retryMode) {
+          retryMode = true;
+          currentCents = data.retry_price;
+          document.getElementById('retryBanner').classList.add('show');
+          btn.disabled = false;
+          btn.innerHTML = 'TRY AGAIN &#10140;';
+          btn.style.background = '#16a34a';
+          return;
+        }
+
+        btn.innerHTML = '&#10003; Done';
+        setTimeout(function() { window.location.href = buildUrl(THANKS_PATH); }, 800);
+      })
+      .catch(function() {
+        btn.innerHTML = '&#10003; Done';
+        setTimeout(function() { window.location.href = buildUrl(THANKS_PATH); }, 800);
+      });
+    }
+
+    function declineOffer() {
+      if (window.trkFunnel) trkFunnel.step('upsell2_declined');
+      window.location.href = buildUrl(THANKS_PATH);
+    }
+  </script>
+
+</body>
+</html>
