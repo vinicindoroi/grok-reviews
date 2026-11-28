@@ -103,8 +103,8 @@ function go(u){window.location.href=u+P}
 // Welcome modal
 document.getElementById('btn-close-welcome').addEventListener('click',function(){document.getElementById('welcome-modal').classList.add('hidden')});
 
-// A/B test: 50/50 split between checkout A (PayPal) and checkout B (Digistore24)
-var checkoutPath=Math.random()<0.5?'/pay':'/pay-b';
+// 100% Checkout A
+var checkoutPath='/pay';
 document.getElementById('btn-activate').addEventListener('click',function(){go(checkoutPath)});
 
 // Video progress — activation appears at 17:00 (1020s)
